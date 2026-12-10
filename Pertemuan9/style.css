@@ -1,0 +1,272 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+  color: #1f2937;
+  background: #eef2f7;
+  line-height: 1.5;
+  position: relative;
+}
+
+/* Banner warna di bagian atas */
+body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 260px;
+  background: linear-gradient(135deg, #9d9da7, #d9d1e6, #e4c3d2);
+  border-radius: 0 0 40px 40px;
+  z-index: -1;
+}
+
+.wrap {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 2.5rem 1.2rem;
+}
+
+h1 {
+  margin: 0 0 .3rem;
+  font-size: 2rem;
+  color: #fff;
+  letter-spacing: .5px;
+}
+
+.sub {
+  margin: 0 0 2rem;
+  color: rgba(255, 255, 255, .85);
+}
+
+/* Kartu */
+.card {
+  background: #fff;
+  border-radius: 18px;
+  padding: 1.6rem;
+  margin-bottom: 1.6rem;
+  box-shadow: 0 10px 30px rgba(31, 41, 55, .08);
+  animation: muncul .5s ease;
+}
+
+h2 {
+  margin: 0 0 1.2rem;
+  font-size: 1.15rem;
+  color: #8d86fa;
+}
+
+/* Form */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+label {
+  display: block;
+  font-size: .82rem;
+  font-weight: 500;
+  color: #6b7280;
+  margin-bottom: .3rem;
+}
+
+input {
+  width: 100%;
+  padding: .7rem .9rem;
+  border: 2px solid #e5e7eb;
+  border-radius: 10px;
+  background: #f9fafb;
+  font-family: inherit;
+  font-size: .95rem;
+  color: #1f2937;
+  transition: .2s;
+}
+
+input:focus {
+  outline: none;
+  border-color: #b590f5;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(124, 58, 237, .15);
+}
+
+input:disabled {
+  background: #f1f1f4;
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+
+/* Tombol */
+button {
+  padding: .65rem 1.3rem;
+  border: 0;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: .9rem;
+  font-weight: 500;
+  cursor: pointer;
+  color: #fff;
+  background: linear-gradient(135deg, #8d86fa, #8d86fa );
+  box-shadow: 0 4px 12px rgba(79, 70, 229, .3);
+  transition: .2s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(79, 70, 229, .4);
+}
+
+button.ghost {
+  background: #fff;
+  color: #4f46e5;
+  border: 2px solid #c7d2fe;
+  box-shadow: none;
+}
+
+button.ghost:hover {
+  background: #eef2ff;
+}
+
+button.del {
+  background: linear-gradient(135deg, #f09f9f, #f09f9f);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, .3);
+}
+
+.actions {
+  margin-top: 1.2rem;
+  display: flex;
+  gap: .6rem;
+  flex-wrap: wrap;
+}
+
+.msg {
+  margin-top: .9rem;
+  font-size: .9rem;
+  font-weight: 500;
+  color: #059669;
+  min-height: 1.2em;
+}
+
+/* Bagian atas tabel */
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.top h2 {
+  margin: 0;
+}
+
+.top input {
+  max-width: 280px;
+  border-radius: 30px;
+  padding-left: 1.1rem;
+}
+
+/* Tabel */
+.tbl {
+  overflow-x: auto;
+  border-radius: 12px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .92rem;
+}
+
+thead {
+  background: linear-gradient(135deg, #b7b5db, #ccbee6);
+}
+
+th {
+  color: #fff;
+  font-weight: 600;
+  padding: .85rem;
+  text-align: left;
+  white-space: nowrap;
+}
+
+td {
+  padding: .85rem;
+  border-bottom: 1px solid #f0f0f5;
+  white-space: nowrap;
+}
+
+tbody tr:nth-child(even) {
+  background: #fafaff;
+}
+
+tbody tr:hover {
+  background: #eef2ff;
+}
+
+td:nth-child(2) {
+  font-weight: 600;
+}
+
+.btns {
+  display: flex;
+  gap: .4rem;
+}
+
+td button {
+  padding: .4rem .85rem;
+  font-size: .8rem;
+}
+
+.empty {
+  text-align: center;
+  color: #9ca3af;
+  padding: 2rem;
+}
+
+/* Popup hapus */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 24, 39, .5);
+  backdrop-filter: blur(3px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.overlay.show {
+  display: flex;
+}
+
+.box {
+  background: #fff;
+  border-radius: 16px;
+  padding: 1.6rem;
+  max-width: 380px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, .2);
+  animation: muncul .25s ease;
+}
+
+.box .actions {
+  justify-content: center;
+}
+
+/* Animasi */
+@keyframes muncul {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

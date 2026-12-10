@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perpustakaan - Kelola Buku</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <h1>📚 Perpustakaan</h1>
+    <p class="sub">Kelola data buku: tambah, lihat, ubah stok/edisi, dan hapus.</p>
+
+    <!-- Form Tambah / Edit -->
+    <div class="card">
+      <h2 id="formTitle">Tambah Buku Baru</h2>
+      <div class="grid">
+        <div><label>Judul</label><input id="judul" type="text"></div>
+        <div><label>Penulis</label><input id="penulis" type="text"></div>
+        <div><label>Penerbit</label><input id="penerbit" type="text"></div>
+        <div><label>Tahun</label><input id="tahun" type="text" inputmode="numeric" maxlength="4" placeholder="cth. 2020"></div>
+        <div><label>Edisi</label><input id="edisi" type="text" placeholder="cth. Edisi 2"></div>
+        <div><label>Stok</label><input id="stok" type="text" inputmode="numeric" maxlength="5" placeholder="cth. 10"></div>
+      </div>
+      <div class="actions">
+        <button id="simpan">Simpan</button>
+        <button class="ghost" id="batal" style="display:none">Batal Edit</button>
+      </div>
+      <div class="msg" id="msg"></div>
+    </div>
+
+    <!-- Tabel Daftar Buku -->
+    <div class="card">
+      <div class="top">
+        <h2>Daftar Buku</h2>
+        <input id="cari" type="text" placeholder="Cari judul atau penulis...">
+      </div>
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Judul</th>
+              <th>Penulis</th>
+              <th>Penerbit</th>
+              <th>Tahun</th>
+              <th>Edisi</th>
+              <th>Stok</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="isi"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Popup Konfirmasi Hapus -->
+  <div class="overlay" id="konfirm">
+    <div class="box">
+      <p id="konfirmTeks">Yakin hapus buku ini?</p>
+      <div class="actions">
+        <button class="del" id="yaHapus">Hapus</button>
+        <button class="ghost" id="tidakHapus">Batal</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
